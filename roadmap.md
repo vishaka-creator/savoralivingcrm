@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Add a product-focused introduction and illustrative static workspace image at entry and signup, preserving existing account flows
+
 - [x] Fix vulnerable supporting packages and verify signed-in CRM pages after updates
 
 - [x] Sync tab cleanup: exclude Debit/Credit ledger, Boxes Stock, Sales sheet tabs from sync (user confirmed full exclusion)

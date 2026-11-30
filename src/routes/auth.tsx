@@ -10,6 +10,7 @@ import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable";
+import { ProductIntroduction } from "@/components/savora/ProductIntroduction";
 
 const searchSchema = z.object({
   mode: z.enum(["signin", "signup", "reset"]).optional(),
@@ -20,16 +21,16 @@ export const Route = createFileRoute("/auth")({
   validateSearch: (search) => searchSchema.parse(search),
   head: () => ({
     meta: [
-      { title: "Sign in — Savora Inventory & Sales CRM" },
+      { title: "Explore & sign up — Savora CRM" },
       {
         name: "description",
         content:
-          "Sign in or create your Savora CRM account. Access to inventory, kitting and sales data requires a confirmed email address.",
+          "Preview Savora CRM’s AI answers, collection analytics, stock planning and team workspace, then sign in or request access.",
       },
-      { property: "og:title", content: "Sign in — Savora CRM" },
+      { property: "og:title", content: "Explore & sign up — Savora CRM" },
       {
         property: "og:description",
-        content: "Confirmed-email access to Savora inventory, kitting and sales data.",
+        content: "A first look at Savora’s AI answers, sales analytics and stock planning before you create an account.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -121,12 +122,12 @@ function AuthPage() {
 
   if (sentTo) {
     return (
-      <Wrapper>
+      <Wrapper showPreview={false}>
         <MailCheck className="size-8 text-primary" />
         <h1 className="mt-4 text-2xl">Confirm your email</h1>
         <p className="mt-2 text-sm text-muted-foreground">
            We sent a confirmation link to <span className="text-foreground">{sentTo}</span>. Open it
-           to activate your account, then sign in. Every confirmed CRM account has Admin access.
+           to activate your account, then sign in. New accounts start with view-only access.
         </p>
         <Button className="mt-6 w-full" variant="outline" onClick={() => setSentTo(null)}>
           Back to sign in
@@ -136,8 +137,8 @@ function AuthPage() {
   }
 
   return (
-    <Wrapper>
-      <Link to="/" className="font-display text-2xl tracking-tight">
+    <Wrapper onStart={() => setTab("signup")} onSignIn={() => setTab("signin")}>
+      <Link to="/" className="font-display text-2xl tracking-normal">
         Savora
       </Link>
       <p className="label-caps mt-1">Inventory &amp; Sales CRM</p>
@@ -200,10 +201,20 @@ function AuthPage() {
   );
 }
 
-function Wrapper({ children }: { children: React.ReactNode }) {
+function Wrapper({ children, showPreview = true, onStart, onSignIn }: { children: React.ReactNode; showPreview?: boolean; onStart?: () => void; onSignIn?: () => void }) {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-surface px-4 py-12">
-      <div className="panel w-full max-w-md p-8">{children}</div>
+    <div className="min-h-screen bg-background px-5 py-10 sm:px-8 sm:py-14">
+      {showPreview && (
+        <ProductIntroduction>
+          <Button asChild size="lg">
+            <a href="#account" onClick={onStart}>Continue to sign up</a>
+          </Button>
+          <Button asChild size="lg" variant="outline">
+            <a href="#account" onClick={onSignIn}>Already have an account?</a>
+          </Button>
+        </ProductIntroduction>
+      )}
+      <div id="account" className="panel mx-auto mt-12 w-full max-w-md scroll-mt-6 p-6 sm:p-8">{children}</div>
     </div>
   );
 }
