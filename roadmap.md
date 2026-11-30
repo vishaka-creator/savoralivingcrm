@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Add an initial signup introduction with AI, analytics and a static example dashboard image; verify desktop/mobile entry screens
+
 - [x] Fix vulnerable supporting packages and verify signed-in CRM pages after updates
 
 - [x] Sync tab cleanup: exclude Debit/Credit ledger, Boxes Stock, Sales sheet tabs from sync (user confirmed full exclusion)

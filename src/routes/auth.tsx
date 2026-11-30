@@ -10,6 +10,7 @@ import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable";
+import { SignupPreview } from "@/components/savora/SignupPreview";
 
 const searchSchema = z.object({
   mode: z.enum(["signin", "signup", "reset"]).optional(),
@@ -126,7 +127,7 @@ function AuthPage() {
         <h1 className="mt-4 text-2xl">Confirm your email</h1>
         <p className="mt-2 text-sm text-muted-foreground">
            We sent a confirmation link to <span className="text-foreground">{sentTo}</span>. Open it
-           to activate your account, then sign in. Every confirmed CRM account has Admin access.
+           to activate your account, then sign in. New accounts start with view-only access.
         </p>
         <Button className="mt-6 w-full" variant="outline" onClick={() => setSentTo(null)}>
           Back to sign in
@@ -202,8 +203,11 @@ function AuthPage() {
 
 function Wrapper({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-surface px-4 py-12">
-      <div className="panel w-full max-w-md p-8">{children}</div>
+    <div className="min-h-screen bg-surface px-4 py-8 sm:px-6 sm:py-12">
+      <div className="mx-auto grid max-w-7xl items-start gap-8 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-12">
+        <SignupPreview />
+        <div className="panel w-full min-w-0 p-6 sm:p-8">{children}</div>
+      </div>
     </div>
   );
 }
