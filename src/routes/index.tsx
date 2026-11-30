@@ -1,9 +1,9 @@
 import { createFileRoute, Link, useRouter } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
+import { Boxes, LayoutGrid, LineChart, PackageCheck } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
-import { SignupPreview } from "@/components/savora/SignupPreview";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -27,6 +27,13 @@ export const Route = createFileRoute("/")({
   component: Landing,
 });
 
+const highlights = [
+  { icon: Boxes, title: "Raw material stock", body: "Every ware, per collection, with low-stock flags." },
+  { icon: PackageCheck, title: "Sets buildable", body: "Sets of 2 and 4 costed against pieces and boxes in hand." },
+  { icon: LineChart, title: "Monthly sales", body: "Sales and expenses by month, client and collection." },
+  { icon: LayoutGrid, title: "Item tracking", body: "Raw → box made → set assemblable → sold." },
+];
+
 function Landing() {
   const router = useRouter();
   const [checking, setChecking] = useState(true);
@@ -45,21 +52,36 @@ function Landing() {
 
   return (
     <div className="min-h-screen bg-background">
-      <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-12">
-        <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-border pb-5">
-          <span className="font-display text-2xl">Savora</span>
-          <div className="flex flex-wrap gap-3">
+      <div className="mx-auto flex min-h-screen max-w-5xl flex-col justify-center px-6 py-16">
+        <p className="label-caps">Savora · internal tool</p>
+        <h1 className="mt-3 max-w-2xl text-4xl leading-tight sm:text-5xl">
+          Savora CRM Dashboard
+        </h1>
+        <p className="mt-4 max-w-xl text-muted-foreground">
+          Quarterly performance, collection costing, contacts, calendar events and live inventory
+          in one editable workspace.
+        </p>
+
+        <div className="mt-8 flex flex-wrap gap-3">
           <Button asChild size="lg" disabled={checking}>
             <Link to="/auth">Sign in</Link>
           </Button>
           <Button asChild variant="outline" size="lg">
             <Link to="/auth" search={{ mode: "signup" }}>
-              Sign up
+              Request access
             </Link>
           </Button>
-          </div>
         </div>
-        <SignupPreview />
+
+        <div className="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {highlights.map((h) => (
+            <div key={h.title} className="panel p-5">
+              <h.icon className="size-5 text-primary" />
+              <h2 className="mt-3 text-base">{h.title}</h2>
+              <p className="mt-1 text-sm text-muted-foreground">{h.body}</p>
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   );
